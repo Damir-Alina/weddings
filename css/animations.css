@@ -1,0 +1,78 @@
+/* ==========================================================================
+   ANIMATIONS.CSS — Reusable animation utility classes
+   Populated progressively across phases (GSAP drives most motion via JS,
+   this file holds CSS-only transitions/keyframes that support them)
+   ========================================================================== */
+
+/* ---------- Base reveal state (GSAP toggles these via classes/inline styles) ---------- */
+[data-reveal] {
+  opacity: 0;
+}
+
+/* ---------- Fade Up ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Fade In ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Blur Reveal ---------- */
+@keyframes blurReveal {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+/* ---------- Slow Zoom (hero background) ---------- */
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+/* ---------- Floating Particle ---------- */
+@keyframes floatParticle {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-120vh) translateX(20px); opacity: 0; }
+}
+
+/* ---------- Button Glow Pulse ---------- */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 106, 0.0); }
+  50% { box-shadow: 0 0 24px 4px rgba(201, 169, 106, 0.35); }
+}
+
+.glow-pulse {
+  animation: glowPulse 2.8s ease-in-out infinite;
+}
+
+/* ---------- Scroll Indicator Bounce ---------- */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+
+/* ---------- Preloader bar fill (fallback if JS delayed) ---------- */
+@keyframes barFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}

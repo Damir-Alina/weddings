@@ -1,0 +1,102 @@
+/* ==========================================================================
+   RESPONSIVE.CSS — Breakpoint adjustments
+   Mobile-first base lives in style.css; this file scales up for
+   larger viewports while preserving the intimate, vertical-scroll feel.
+   ========================================================================== */
+
+/* ---------- Small phones (tighten spacing) ---------- */
+@media (max-width: 360px) {
+  :root {
+    --side-padding: 20px;
+    --space-2xl: 72px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 600px) {
+  :root {
+    --content-max-width: 560px;
+    --side-padding: 40px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .hero__names {
+    font-size: clamp(60px, 10vw, 80px);
+  }
+
+  .countdown__grid {
+    gap: var(--space-md);
+  }
+
+  .countdown__value {
+    font-size: 52px;
+  }
+
+  .timeline__line {
+    left: 25px;
+  }
+
+  .timeline__dot {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  :root {
+    --content-max-width: 480px;
+  }
+
+  /* Center the mobile-proportioned experience within a calm desktop canvas */
+  body {
+    background-color: var(--color-beige);
+  }
+
+  #smooth-wrapper {
+    max-width: 560px;
+    margin: 0 auto;
+    background-color: var(--color-bg);
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.08);
+  }
+
+  .site-header {
+    max-width: 560px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .nav-overlay {
+    max-width: 560px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Large desktop ---------- */
+@media (min-width: 1440px) {
+  #smooth-wrapper,
+  .site-header,
+  .nav-overlay {
+    max-width: 600px;
+  }
+}
+
+/* ---------- Reduced motion accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
